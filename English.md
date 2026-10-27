@@ -8,15 +8,15 @@ Welcome to the wiki of the Multilayout-ESP-Wordclock. It covers everything that 
 
 | Page | Contents |
 | :--- | :--- |
-| [[Installation|Installation-EN]] | Building the firmware yourself or flashing a pre-built one, updates, nightly builds |
-| [[Setup|Setup-EN]] | First start, Wi-Fi, offline setup via the portal, resetting |
-| [[Hardware|Hardware-EN]] | Parts, mechanical construction, wiring, level shifting, pins, buttons, RTC and sensors |
-| [[Web interface|Web-Interface-EN]] | Colours, modes, transitions, display options and settings in detail |
-| [[Front layouts|Front-Layouts-EN]] | Languages, layouts, build types and language variants |
-| [[Configuration|Configuration-EN]] | All settings in `include/Config.h` |
-| [[MQTT and Home Assistant|MQTT-and-Home-Assistant-EN]] | Topics, commands, auto-discovery, entities |
-| [[Troubleshooting|Troubleshooting-EN]] | Common problems and first checks |
-| [[Development|Development-EN]] | Contributing, new front layouts, code formatting, CI |
+| [Installation](Installation-EN) | Building the firmware yourself or flashing a pre-built one, updates, nightly builds |
+| [Setup](Setup-EN) | First start, Wi-Fi, offline setup via the portal, resetting |
+| [Hardware](Hardware-EN) | Parts, mechanical construction, wiring, level shifting, pins, buttons, RTC and sensors |
+| [Web interface](Web-Interface-EN) | Colours, modes, transitions, display options and settings in detail |
+| [Front layouts](Front-Layouts-EN) | Languages, layouts, build types and language variants |
+| [Configuration](Configuration-EN) | All settings in `include/Config.h` |
+| [MQTT and Home Assistant](MQTT-and-Home-Assistant-EN) | Topics, commands, auto-discovery, entities |
+| [Troubleshooting](Troubleshooting-EN) | Common problems and first checks |
+| [Development](Development-EN) | Contributing, new front layouts, code formatting, CI |
 
 ## Features at a glance
 

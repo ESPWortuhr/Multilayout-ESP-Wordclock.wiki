@@ -104,7 +104,7 @@ The HW-111 uses a DS1307 and additionally reports its EEPROM at `0x50`. It charg
 
 | Sensor | Connection | Note |
 | :--- | :--- | :--- |
-| LDR | Voltage divider with 10 kΩ at the analogue input | Resistor values in [[Configuration|Configuration-EN]] (`AUTOBRIGHT_LDR_…`) |
+| LDR | Voltage divider with 10 kΩ at the analogue input | Resistor values in [Configuration](Configuration-EN) (`AUTOBRIGHT_LDR_…`) |
 | BH1750 | I2C, address `0x23` or `0x5C` | Only used if it is found, and then takes precedence over the LDR |
 
 The control itself is set up in the [[Web interface|Web-Interface-EN#brightness]].

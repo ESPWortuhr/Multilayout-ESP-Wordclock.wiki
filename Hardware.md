@@ -104,7 +104,7 @@ Das HW-111 nutzt eine DS1307 und meldet sich zusätzlich mit seinem EEPROM unter
 
 | Sensor | Anschluss | Hinweis |
 | :--- | :--- | :--- |
-| LDR | Spannungsteiler mit 10 kΩ am analogen Eingang | Widerstandswerte in [[Konfiguration]] (`AUTOBRIGHT_LDR_…`) |
+| LDR | Spannungsteiler mit 10 kΩ am analogen Eingang | Widerstandswerte in [Konfiguration](Konfiguration) (`AUTOBRIGHT_LDR_…`) |
 | BH1750 | I2C, Adresse `0x23` oder `0x5C` | Wird nur genutzt, wenn er gefunden wird, und hat dann Vorrang vor dem LDR |
 
 Die Regelung selbst wird in der [[Weboberfläche|Weboberflaeche#helligkeit]] eingestellt.

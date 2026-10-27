@@ -8,15 +8,15 @@ Willkommen im Wiki der Multilayout-ESP-Wordclock. Hier steht alles, was über di
 
 | Seite | Inhalt |
 | :--- | :--- |
-| [[Installation]] | Firmware selbst bauen oder fertig flashen, Updates, Nightly-Builds |
-| [[Einrichtung]] | Erster Start, WLAN, Offline-Einrichtung über das Portal, Zurücksetzen |
-| [[Hardware]] | Teile, mechanischer Aufbau, Verkabelung, Pegelanpassung, Pins, Taster, RTC und Sensoren |
-| [[Weboberfläche|Weboberflaeche]] | Farben, Modi, Übergänge, Anzeigeoptionen und Einstellungen im Detail |
-| [[Frontlayouts]] | Sprachen, Layouts, Bauarten und Sprachvarianten |
-| [[Konfiguration]] | Alle Einstellungen in `include/Config.h` |
-| [[MQTT und Home Assistant|MQTT-und-Home-Assistant]] | Topics, Befehle, Auto-Discovery, Entitäten |
-| [[Fehlersuche]] | Häufige Probleme und erste Prüfschritte |
-| [[Entwicklung]] | Mitwirken, neue Frontlayouts, Code-Formatierung, CI |
+| [Installation](Installation) | Firmware selbst bauen oder fertig flashen, Updates, Nightly-Builds |
+| [Einrichtung](Einrichtung) | Erster Start, WLAN, Offline-Einrichtung über das Portal, Zurücksetzen |
+| [Hardware](Hardware) | Teile, mechanischer Aufbau, Verkabelung, Pegelanpassung, Pins, Taster, RTC und Sensoren |
+| [Weboberfläche](Weboberflaeche) | Farben, Modi, Übergänge, Anzeigeoptionen und Einstellungen im Detail |
+| [Frontlayouts](Frontlayouts) | Sprachen, Layouts, Bauarten und Sprachvarianten |
+| [Konfiguration](Konfiguration) | Alle Einstellungen in `include/Config.h` |
+| [MQTT und Home Assistant](MQTT-und-Home-Assistant) | Topics, Befehle, Auto-Discovery, Entitäten |
+| [Fehlersuche](Fehlersuche) | Häufige Probleme und erste Prüfschritte |
+| [Entwicklung](Entwicklung) | Mitwirken, neue Frontlayouts, Code-Formatierung, CI |
 
 ## Funktionen auf einen Blick
 

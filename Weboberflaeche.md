@@ -106,7 +106,7 @@ MQTT-Server, Port, Benutzer, Passwort, Client-ID und Topic eintragen und MQTT ak
 | Status | Verbindung zur Uhr trennen oder herstellen |
 | LED-Typ | Farbreihenfolge WS2812 (BRG, GRB, RGB, RBG, BGR) oder SK6812 RGBW. Falsche Farben? Hier zuerst prüfen |
 | Typ der Weiß-LED | Warmweiß, Neutralweiß oder Kaltweiß bei RGBW |
-| Hardware-Pins | LED-Pin, drei Taster, I2C-Pins und I2C-Scan, siehe [[Hardware|Hardware#pins]] |
+| Hardware-Pins | LED-Pin, drei Taster, I2C-Pins und I2C-Scan, siehe [Hardware](Hardware#pins) |
 | Zeitserver | NTP-Server, Standard `pool.ntp.org` |
 | Zeitzone | POSIX-Zeitzone, für Deutschland `CET-1CEST,M3.5.0,M10.5.0/3`. Enthält auch die Sommerzeitregeln |
 | Uhrzeit manuell einstellen | Für Tests oder den Betrieb ohne WLAN. Mit Zeitserver wird später wieder synchronisiert |

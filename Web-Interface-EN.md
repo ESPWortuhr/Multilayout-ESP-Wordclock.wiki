@@ -106,7 +106,7 @@ Enter MQTT server, port, user, password, client ID and topic and activate MQTT. 
 | Status | Disconnect from or connect to the clock |
 | LED Type | Colour order WS2812 (BRG, GRB, RGB, RBG, BGR) or SK6812 RGBW. Wrong colours? Check here first |
 | White LED type | Warm white, neutral white or cool white with RGBW |
-| Hardware pins | LED pin, three buttons, I2C pins and I2C scan, see [[Hardware|Hardware-EN#pins]] |
+| Hardware pins | LED pin, three buttons, I2C pins and I2C scan, see [Hardware](Hardware-EN#pins) |
 | Time Server | NTP server, default `pool.ntp.org` |
 | Timezone | POSIX timezone, for Germany `CET-1CEST,M3.5.0,M10.5.0/3`. Also contains the daylight saving rules |
 | Set Time Manually | For tests or operation without Wi-Fi. With a time server, it is synchronised again later |
