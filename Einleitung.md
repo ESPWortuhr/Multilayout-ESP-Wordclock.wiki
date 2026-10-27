@@ -1,1 +1,0 @@
-Dieses Wiki ist eine Sammlung von Informationen und kann unvollständig sein. Sie soll als Basis dienen, die Funktionen der Wortuhr Software zu beschreiben. Unter anderem enthält sie auch Beschreibungen vom Aufbau der Hardware und weitere Tipps. Das Wiki wird immer wieder erweitert und es steht jedem frei, Anpassungen zu machen.
