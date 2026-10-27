@@ -61,6 +61,53 @@ Under **Display → Language** you can change the “It is” display and the wo
 
 ## Templates
 
-SVG templates for front plates (250 × 250, 300 × 300, 400 × 400, 500 × 300 and 500 × 500 mm, with stencil font or editable standard font) are in the folder [`svg`](https://github.com/ESPWortuhr/Multilayout-ESP-Wordclock/tree/main/svg), generated with `svg/createFrontSVG.py`.
+The folder [`svg`](https://github.com/ESPWortuhr/Multilayout-ESP-Wordclock/tree/main/svg) has a front plate for every layout, each in two versions:
+
+- `SVG_withStandardFontEditable`: letters as editable text (Helvetica)
+- `SVG_withStancilFontNonEditable`: letters in DIN Next Stencil as paths, ready for a laser cutter or plotter. A stencil font keeps the inner parts of letters such as A, O or R. Bengali has the editable version only
+
+The letter centres sit exactly at the LED spacing in both directions. The minute LEDs are drawn as dots.
+
+| Size | LED strip | Spacing | Layouts |
+| :--- | :--- | :--- | :--- |
+| 250 × 250 mm | 60 LEDs/m | 16.67 mm | all 10 × 10, 10 × 11 and 11 × 11 layouts |
+| 300 × 300 mm | 60 LEDs/m | 16.67 mm | all 8 × 8, 9 × 8, 10 × 10, 10 × 11, 11 × 11, 11 × 12 and 13 × 13 layouts |
+| 400 × 400 mm | 74 LEDs/m, every second LED used (21 LEDs per row) | 27.03 mm, rows 30 mm | all 10 × 10, 10 × 11 and 11 × 11 layouts, minute LEDs as a strip at the bottom centre |
+| 500 × 500 mm | 30 LEDs/m | 33.33 mm | all 10 × 10, 10 × 11 and 11 × 11 layouts |
+| 400 × 400 mm | 60 LEDs/m | 16.67 mm | 16 × 18 |
+| 400 × 300 mm | 60 LEDs/m | 16.67 mm | 16 × 8 |
+| 300 × 500 mm | 60 LEDs/m | 16.67 mm | 22 × 11 weather |
+
+The 10 × 11 and 11 × 11 layouts are therefore available in all four sizes. For 40 × 40 cm, choose the build type "Every second LED corresponds to one letter" and under **Minutes** "Normal (7 LEDs)" in the web interface: the minute LEDs sit there as a 7-LED strip centred below the last row, every second one lights up.
+
+Build templates for foam grids, back plates and frames are next to them.
+
+### Layers
+
+Every file is split into layers named after the laser operation. All layers show the front view and line up with each other. To work from the back, flip the sheet horizontally.
+
+| Layer | Content | When opened |
+| :--- | :--- | :--- |
+| Background (do not laser) | background area | visible |
+| Minutes (engrave) | minute dots | visible |
+| Letters (engrave) | letters | visible |
+| Spacing Foam (cut) | one cell per LED for the light grid | hidden |
+| Instruction (mark) | LED strips with every LED position and the minute LEDs (green) | hidden |
+| Instruction (cut) | outline, cable slots between the rows, channels between the minute LEDs, continuous channel at the side, hole for the data feed (red) | hidden |
+| Direction (mark if needed) | data path from DIN to the numbered minute LEDs, solder bridges for GND (blue) and +5V (orange) | hidden |
+
+Seen from the front, the strip starts at the top right and runs in a zigzag. With 10 rows it ends at the bottom right, and the minute LEDs follow bottom right, bottom left, top left, top right. The 40 × 40 fronts follow the build guide with areas for the ESP and power supply and the minute strip at the bottom centre. 16 × 8 has no minute LEDs and therefore no build layers.
+
+### Regenerating the templates
+
+`svg/createFrontSVG.py` reads the letters from the "Layout Front" comment block of the layout files in `include/WordClockTypes/` and generates the fronts:
+
+```sh
+python3 svg/createFrontSVG.py              # all layouts, existing files are kept
+python3 svg/createFrontSVG.py Ger13x13     # selected layouts only
+python3 svg/createFrontSVG.py --force      # overwrite existing files
+```
+
+The stencil version needs Inkscape and the DIN Next Stencil font.
 
 Adding a new layout: see [[Development|Development-EN#new-front-layout]].

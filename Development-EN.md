@@ -48,11 +48,12 @@ All three must be green before a PR is merged.
 1. Put the layout file as `.hpp` into `include/WordClockTypes/`. The build includes all files there automatically via `include/ClockType.gen.h`. At the end of the file is the instance, e.g. `De10x11Alternative_t _de10x11Alternative;`.
 2. Add the layout to `CLOCK_TYPES_LIST` in `include/WordClockState.h`:
    ```c
-   X(Ger10x11Alternative, 12, _de10x11Alternative, "de-10-11-alt")
+   X(Ger10x11Alternative, 13, _de10x11Alternative, "de-10-11-alt")
    ```
    The parameters are the name of the enumeration, a **unique ID** (next free number), the name of the instance and the i18n key. The list is grouped by language.
 3. Add the display name under the i18n key in `webpage/language/*.js` in the section `view.front`. The selection list of the web interface is generated automatically.
-4. Optionally add a commented-out `DEFAULT_LAYOUT` line in `include/Config.h` and list the language in [[Front layouts|Front-Layouts-EN]].
+4. Generate the front plate with `python3 svg/createFrontSVG.py <Name>`, see [[Front layouts|Front-Layouts-EN#regenerating-the-templates]].
+5. Optionally add a commented-out `DEFAULT_LAYOUT` line in `include/Config.h` and list the language in [[Front layouts|Front-Layouts-EN]].
 
 ## Releases
 

@@ -61,6 +61,53 @@ Unter **Anzeige → Sprache** lassen sich die „Es ist“-Anzeige und die Schre
 
 ## Vorlagen
 
-SVG-Vorlagen für Frontplatten (250 × 250, 300 × 300, 400 × 400, 500 × 300 und 500 × 500 mm, mit Stencil-Schrift oder editierbarer Standardschrift) liegen im Ordner [`svg`](https://github.com/ESPWortuhr/Multilayout-ESP-Wordclock/tree/main/svg), erzeugt mit `svg/createFrontSVG.py`.
+Für jedes Layout liegt im Ordner [`svg`](https://github.com/ESPWortuhr/Multilayout-ESP-Wordclock/tree/main/svg) eine Frontplatte, jeweils in zwei Fassungen:
+
+- `SVG_withStandardFontEditable`: Buchstaben als editierbarer Text (Helvetica)
+- `SVG_withStancilFontNonEditable`: Buchstaben in DIN Next Stencil als Pfade, direkt für Laser oder Plotter. Stencil-Schrift hält die Innenflächen von Buchstaben wie A, O oder R. Für Bengalisch gibt es nur die editierbare Fassung
+
+Die Buchstabenmitten liegen in beiden Richtungen genau im Abstand der LEDs. Die Minuten-LEDs sind als Punkte eingezeichnet.
+
+| Format | LED-Streifen | Abstand | Layouts |
+| :--- | :--- | :--- | :--- |
+| 250 × 250 mm | 60 LEDs/m | 16,67 mm | alle 10 × 10-, 10 × 11- und 11 × 11-Layouts |
+| 300 × 300 mm | 60 LEDs/m | 16,67 mm | alle 8 × 8-, 9 × 8-, 10 × 10-, 10 × 11-, 11 × 11-, 11 × 12- und 13 × 13-Layouts |
+| 400 × 400 mm | 74 LEDs/m, jede zweite LED genutzt (21 LEDs pro Reihe) | 27,03 mm, Reihen 30 mm | alle 10 × 10-, 10 × 11- und 11 × 11-Layouts, Minuten-LEDs als Streifen unten mittig |
+| 500 × 500 mm | 30 LEDs/m | 33,33 mm | alle 10 × 10-, 10 × 11- und 11 × 11-Layouts |
+| 400 × 400 mm | 60 LEDs/m | 16,67 mm | 16 × 18 |
+| 400 × 300 mm | 60 LEDs/m | 16,67 mm | 16 × 8 |
+| 300 × 500 mm | 60 LEDs/m | 16,67 mm | 22 × 11 Wetter |
+
+Die 10 × 11- und 11 × 11-Layouts gibt es damit in allen vier Größen. Für 40 × 40 cm in der Weboberfläche die Bauart „Jede zweite LED entspricht einem Buchstaben“ und unter **Minuten** „Normal (7 LEDs)“ wählen: Die Minuten-LEDs sitzen dort als Streifen mit 7 LEDs mittig unter der letzten Reihe, jede zweite leuchtet.
+
+Daneben liegen Bauvorlagen für Schaumstoff-Gitter, Rückwände und Rahmen.
+
+### Ebenen
+
+Jede Datei ist in Ebenen aufgeteilt, benannt nach der Bearbeitung am Laser. Alle Ebenen zeigen die Ansicht von vorne und liegen deckungsgleich übereinander. Zum Arbeiten von der Rückseite das Blatt horizontal spiegeln.
+
+| Ebene | Inhalt | Beim Öffnen |
+| :--- | :--- | :--- |
+| Background (do not laser) | Hintergrundfläche | sichtbar |
+| Minutes (engrave) | Minutenpunkte | sichtbar |
+| Letters (engrave) | Buchstaben | sichtbar |
+| Spacing Foam (cut) | eine Zelle je LED für das Lichtgitter | ausgeblendet |
+| Instruction (mark) | LED-Streifen mit allen LED-Positionen und die Minuten-LEDs (grün) | ausgeblendet |
+| Instruction (cut) | Außenkontur, Kabelschlitze zwischen den Reihen, Kanäle zwischen den Minuten-LEDs, durchgehender Kanal an der Seite, Loch für die Einspeisung (rot) | ausgeblendet |
+| Direction (mark if needed) | Datenweg von DIN bis zu den nummerierten Minuten-LEDs, Lötbrücken für GND (blau) und +5V (orange) | ausgeblendet |
+
+Der Streifen beginnt von vorne gesehen oben rechts und läuft im Zick-Zack. Bei 10 Reihen endet er unten rechts, die Minuten-LEDs folgen unten rechts, unten links, oben links, oben rechts. Die 40 × 40-Fronten folgen der Bauanleitung mit Feldern für ESP und Netzteil und dem Minutenstreifen unten mittig. 16 × 8 hat keine Minuten-LEDs und deshalb keine Bau-Ebenen.
+
+### Vorlagen neu erzeugen
+
+`svg/createFrontSVG.py` liest die Buchstaben aus dem Kommentarblock „Layout Front“ der Layout-Dateien in `include/WordClockTypes/` und erzeugt die Fronten:
+
+```sh
+python3 svg/createFrontSVG.py              # alle Layouts, vorhandene Dateien bleiben
+python3 svg/createFrontSVG.py Ger13x13     # nur bestimmte Layouts
+python3 svg/createFrontSVG.py --force      # vorhandene Dateien überschreiben
+```
+
+Für die Stencil-Fassung werden Inkscape und die Schrift DIN Next Stencil benötigt.
 
 Ein neues Layout hinzufügen: siehe [[Entwicklung|Entwicklung#neues-frontlayout]].

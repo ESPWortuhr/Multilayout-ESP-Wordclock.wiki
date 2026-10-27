@@ -48,11 +48,12 @@ Alle drei müssen grün sein, bevor ein PR gemergt wird.
 1. Die Layout-Datei als `.hpp` nach `include/WordClockTypes/` legen. Der Build bindet alle Dateien dort automatisch über `include/ClockType.gen.h` ein. Am Ende der Datei steht die Instanz, z. B. `De10x11Alternative_t _de10x11Alternative;`.
 2. Das Layout in `CLOCK_TYPES_LIST` in `include/WordClockState.h` eintragen:
    ```c
-   X(Ger10x11Alternative, 12, _de10x11Alternative, "de-10-11-alt")
+   X(Ger10x11Alternative, 13, _de10x11Alternative, "de-10-11-alt")
    ```
    Die Parameter sind Name der Aufzählung, eine **eindeutige ID** (nächste freie Nummer), Name der Instanz und i18n-Schlüssel. Die Liste ist nach Sprachen gruppiert.
 3. Den Anzeigenamen unter dem i18n-Schlüssel in `webpage/language/*.js` im Abschnitt `view.front` ergänzen. Die Auswahlliste der Weboberfläche wird automatisch erzeugt.
-4. Optional eine auskommentierte `DEFAULT_LAYOUT`-Zeile in `include/Config.h` ergänzen und die Sprache in [[Frontlayouts]] eintragen.
+4. Mit `python3 svg/createFrontSVG.py <Name>` die Frontplatte erzeugen, siehe [[Frontlayouts|Frontlayouts#vorlagen-neu-erzeugen]].
+5. Optional eine auskommentierte `DEFAULT_LAYOUT`-Zeile in `include/Config.h` ergänzen und die Sprache in [[Frontlayouts]] eintragen.
 
 ## Releases
 
